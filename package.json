@@ -1,0 +1,65 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "raycast-tldv-extension",
+  "title": "tldv 議事録取得ツール",
+  "description": "tldv APIを使って会議の議事録を取得するRaycast拡張機能",
+  "icon": "📝",
+  "author": "keitaro",
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "search-meetings",
+      "title": "会議を検索",
+      "subtitle": "tldv",
+      "description": "昨日の会議、今週の会議など、自由に検索できます",
+      "mode": "view"
+    },
+    {
+      "name": "get-meeting-notes",
+      "title": "会議議事録を取得",
+      "subtitle": "tldv",
+      "description": "tldv APIから会議の議事録とハイライトを取得します",
+      "mode": "view"
+    },
+    {
+      "name": "list-meetings",
+      "title": "会議一覧を表示",
+      "subtitle": "tldv",
+      "description": "最近の会議一覧を表示します",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "apiKey",
+      "type": "password",
+      "required": true,
+      "title": "tldv API Key",
+      "description": "tldvのAPIキーを入力してください（https://tldv.io/app/settings/personal-settings/api-keys）",
+      "placeholder": "your_tldv_api_key"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.73.0",
+    "@raycast/utils": "^1.16.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.8",
+    "@types/node": "20.8.10",
+    "@types/react": "^19.2.2",
+    "eslint": "^8.51.0",
+    "prettier": "^3.0.3",
+    "typescript": "^5.2.2"
+  },
+  "scripts": {
+    "build": "ray build -e dist -o dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
